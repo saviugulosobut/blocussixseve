@@ -3,11 +3,12 @@
   "id": "blocomenu",
   "version": "${version}",
   "name": "Bloco Menu",
-  "description": "Cool mod",
-  "authors": ["NakanoBot"],
+  "description": "Menu para pegar qualquer bloco. Tecla B ou comando /blocos.",
+  "authors": ["saviugulosobut"],
   "license": "MIT",
-  "environment": "client",
+  "environment": "*",
   "entrypoints": {
+    "main": ["com.blocomenu.BlocoMenu"],
     "client": ["com.blocomenu.BlocoMenuClient"]
   },
   "depends": {
