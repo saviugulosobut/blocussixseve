@@ -5,8 +5,8 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.block.Block;
-import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.widget.ButtonWidget;
@@ -127,10 +127,8 @@ public class BlockMenuScreen extends Screen {
 	}
 
 	private void give(ItemStack s, int count) {
-		MinecraftClient mc = MinecraftClient.getInstance();
-		if (mc.player == null) return;
 		Identifier id = Registries.ITEM.getId(s.getItem());
-		mc.player.networkHandler.sendChatCommand("give @s " + id + " " + count);
+		ClientPlayNetworking.send(new GiveBlockPayload(id, count));
 	}
 
 	@Override
