@@ -4,11 +4,12 @@ import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.item.BlockItem;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraft.item.Items;
 import net.minecraft.registry.Registries;
 import net.minecraft.server.network.ServerPlayerEntity;
+import net.minecraft.text.Text;
 
 public class BlocoMenu implements ModInitializer {
 	// true = só criativo ou OP pode pegar blocos. false = qualquer jogador.
@@ -28,7 +29,7 @@ public class BlocoMenu implements ModInitializer {
 			}
 
 			Item item = Registries.ITEM.get(payload.itemId());
-			if (!(item instanceof BlockItem)) return;
+			if (item == Items.AIR) return;
 
 			int count = Math.max(1, Math.min(payload.count(), item.getMaxCount()));
 			ItemStack stack = new ItemStack(item, count);
@@ -36,6 +37,7 @@ public class BlocoMenu implements ModInitializer {
 			if (!stack.isEmpty()) {
 				player.dropItem(stack, false);
 			}
+			player.sendMessage(Text.literal("Recebido: " + count + "x ").append(item.getName()), true);
 		});
 	}
 }
