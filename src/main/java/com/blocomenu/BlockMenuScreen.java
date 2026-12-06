@@ -1,12 +1,9 @@
 package com.blocomenu;
 
 import java.util.ArrayList;
-import java.util.LinkedHashSet;
 import java.util.List;
-import java.util.Set;
 
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
-import net.minecraft.block.Block;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.widget.ButtonWidget;
@@ -16,6 +13,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
 import net.minecraft.registry.Registries;
 import net.minecraft.text.Text;
+import net.minecraft.util.Formatting;
 import net.minecraft.util.Identifier;
 
 public class BlockMenuScreen extends Screen {
@@ -30,10 +28,8 @@ public class BlockMenuScreen extends Screen {
 
 	public BlockMenuScreen() {
 		super(Text.translatable("screen.blocomenu.title"));
-		Set<Item> seen = new LinkedHashSet<>();
-		for (Block b : Registries.BLOCK) {
-			Item item = b.asItem();
-			if (item != Items.AIR && seen.add(item)) {
+		for (Item item : Registries.ITEM) {
+			if (item != Items.AIR) {
 				all.add(new ItemStack(item));
 			}
 		}
@@ -101,8 +97,13 @@ public class BlockMenuScreen extends Screen {
 				ctx.drawItem(s, x + 2, y + 2);
 			}
 		}
+		ctx.drawTextWithShadow(textRenderer, filtered.size() + " itens", 10, 15, 0xFFFFFF);
 		if (!hovered.isEmpty()) {
-			ctx.drawItemTooltip(textRenderer, hovered, mx, my);
+			List<Text> tip = new ArrayList<>();
+			tip.add(hovered.getName());
+			tip.add(Text.literal(Registries.ITEM.getId(hovered.getItem()).toString())
+					.formatted(Formatting.GRAY));
+			ctx.drawTooltip(textRenderer, tip, mx, my);
 		}
 	}
 
